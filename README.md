@@ -4,8 +4,8 @@ Code and de-identified data for the manuscript
 
 > Zapata Saldarriaga L., Jaramillo Jimenez A., Moreno Rada J., Henao Isaza V., Carvajal B. P.,
 > López Núñez N., López M. E., Aguillón Niño D., Hurtado Rúa S., Ochoa Gómez J.
-> **Normative Low-Density EEG Models for the Alzheimer's Disease Continuum: From MCI to
-> Presymptomatic PSEN1 E280A Carriers.** Submitted to *Neuroinformatics*.
+> **Normative Models for the Alzheimer's disease continuum: Insights from low-density EEG in
+> preclinical, prodromal, and dementia stages.** Submitted to *Neuroinformatics*.
 > (DOI to be added on publication.)
 
 Resting-state EEG from eleven cohorts in ten countries is reduced to a common 8-channel
