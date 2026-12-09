@@ -21,11 +21,20 @@ Entradas (RESULTS_ROOT): IAF_<site>_scorEpochs_zscore_long.feather (PSD por cana
 después del control de épocas, antes de los filtros TF/IAFp) y DEMOGRAPHIC_DIR.
 Salidas: RESULTS_ROOT/pipeline_v2/
 
-Uso: python pipeline_v2.py
+Uso
+---
+Desde las PSD (requiere los datos de cada sitio y config_local.py):
+    python pipeline_v2.py
+
+Desde la matriz de features compartida (pasos 5-8: armonización, modelo normativo,
+pruebas de grupo y clasificación), sin config_local.py:
+    python pipeline_v2.py --from-features data/nmeeg_roi_features.csv
+Si la matriz trae la columna `set` (train/test de los HC), se usa esa partición.
 """
 import os
 import sys
 import json
+import argparse
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -33,13 +42,11 @@ from sklearn.model_selection import StratifiedShuffleSplit
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from run_config_params.paths import RESULTS_ROOT  # noqa: E402
-from run_config_params.config_local import DEMOGRAPHIC_DIR  # noqa: E402
 from run_config_params.sample import analysis_sample, KINDRED_SITES  # noqa: E402
 from models.BLR import BayesianLinearRegression  # noqa: E402
 from models.model_metrics import compute_MSLL  # noqa: E402
 
 OUT = os.path.join(RESULTS_ROOT, "pipeline_v2" + ("_TFfilter" if os.environ.get("TF_FILTER", "0") == "1" else ""))
-os.makedirs(OUT, exist_ok=True)
 
 SITES = {  # sitio: (archivo IAF, archivo demográfico)
     "Argentina": ("IAF_Argentina", "dem_BrainLat_AR_zscore.xlsx"),
@@ -124,6 +131,7 @@ def fooof_features(db):
 
 # --------------------------------------------------------------------------- 3. demografía
 def load_demographics():
+    from run_config_params.config_local import DEMOGRAPHIC_DIR
     out = []
     for site, (_, dem) in SITES.items():
         d = pd.read_excel(os.path.join(DEMOGRAPHIC_DIR, dem))
@@ -196,7 +204,8 @@ def bh(p):
     return q
 
 
-def main():
+def build_features():
+    """Pasos 1-4: PSD por canal -> FOOOF -> control R2 -> features por ROI + demografía."""
     # 1-2. features por canal
     feat_path = os.path.join(OUT, "fooof_channel_features.feather")
     if os.path.exists(feat_path):
@@ -232,9 +241,32 @@ def main():
     wide = analysis_sample(wide)
     log["muestra_final"] = {f"{k[0]}|{k[1]}": int(v) for k, v in wide.groupby(["SITE", "group"]).size().items()}
     wide.to_csv(os.path.join(OUT, "features_roi_unharmonized.csv"), index=False)
+    return wide
+
+
+def load_shared_features(path):
+    """Lee la matriz compartida (data/nmeeg_roi_features.csv) y devuelve (wide, split)."""
+    wide = pd.read_csv(path, dtype={"subject": str})
+    wide = analysis_sample(wide)
+    split = None
+    if "set" in wide.columns:
+        hc = wide["group"] == "HC"
+        split = (set(uid(wide[hc & (wide["set"] == "train")])), set(uid(wide[hc & (wide["set"] == "test")])))
+        wide = wide.drop(columns="set")
+    for c in ("sex", "education"):
+        if c not in wide.columns:
+            wide[c] = np.nan
+    log["entrada"] = os.path.abspath(path)
+    log["muestra_final"] = {f"{k[0]}|{k[1]}": int(v) for k, v in wide.groupby(["SITE", "group"]).size().items()}
+    return wide, split
+
+
+def analyze(wide, split=None):
+    """Pasos 5-8: partición, armonización, BLR, pruebas de grupo y clasificación."""
+    fcols = [f"flat_{b}" for b in BANDS] + ["exponent", "offset"]
 
     # 5. split y armonización
-    train_uids, test_uids = hc_split(wide)
+    train_uids, test_uids = split if split is not None else hc_split(wide)
     harm = []
     for roi in ROIS:
         cols = [f"{c}_roi{roi}" for c in fcols]
@@ -316,6 +348,23 @@ def main():
         json.dump(log, fh, indent=1, default=str)
     print(json.dumps(log, indent=1, default=str))
     print(C[["comparison", "features", "model", "AUC_mean", "AUC_std", "brier", "boot_AUC_mean"]].round(3).to_string(index=False))
+
+
+def main():
+    global OUT
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--from-features", metavar="CSV",
+                    help="matriz de features por ROI (p. ej. data/nmeeg_roi_features.csv); omite los pasos 1-4")
+    ap.add_argument("--out", metavar="DIR", help=f"carpeta de salida (por defecto {OUT})")
+    args = ap.parse_args()
+    if args.out:
+        OUT = args.out
+    os.makedirs(OUT, exist_ok=True)
+    if args.from_features:
+        wide, split = load_shared_features(args.from_features)
+    else:
+        wide, split = build_features(), None
+    analyze(wide, split)
 
 
 if __name__ == "__main__":

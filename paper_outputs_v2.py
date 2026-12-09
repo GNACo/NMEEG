@@ -160,6 +160,9 @@ Band & ROI & MSLL & EV & $\\rho$ & z mean & z SD & \\% $|z|>1.96$ \\\\
 
 
 def table_flow():
+    if not (LOG.get("TF_IAFp") or LOG_TF):
+        print("table_flow_v2.tex omitida: requiere el log de pipeline_v2.py ejecutado desde las PSD")
+        return
     rows = []
     base = LOG.get("TF_IAFp") or LOG_TF["TF_IAFp"]  # conteos tras control de épocas
     for site, v in base.items():
@@ -274,7 +277,7 @@ def summary(cols):
         f"{H.SITE.replace({'Medellin_hd': 'Colombia', 'Medellin_ld': 'Colombia', 'Seoul': 'Korea', 'Spain': 'Spain'}).nunique()} países: "
         f"{n.get('HC', 0)} HC, {n.get('ACr', 0)} ACr, {n.get('MCI', 0)} MCI, {n.get('AD', 0)} AD.",
         f"- AD de dos sitios: " + ", ".join(f"{s} {k}" for s, k in H[H.group == 'AD'].SITE.value_counts().items()) + ".",
-        f"- Exclusiones por FOOOF R2 < 0.9: {LOG['R2_excluidos_total']}.",
+        f"- Exclusiones por FOOOF R2 < 0.9: {LOG.get('R2_excluidos_total', 'n/d (matriz compartida)')}.",
         f"- HC entrenamiento: {(H.set == 'train').sum()}; HC test: {(H.set == 'test').sum()}.",
         "",
         "## Clasificación (mejor CV AUC)",
