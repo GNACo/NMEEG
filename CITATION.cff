@@ -9,15 +9,17 @@ repository-code: "https://github.com/GNACo/NMEEG"
 authors:
   - family-names: Zapata Saldarriaga
     given-names: Luisa María
-    affiliation: "Grupo de Neurociencias de Antioquia, Universidad de Antioquia"
+    affiliation: "Grupo de Neurociencias de Antioquia, School of Medicine, Universidad de Antioquia; Grupo de Neuropsicología y Conducta, School of Medicine, Universidad de Antioquia; Semillero de Investigación NeuroCo, School of Medicine, Universidad de Antioquia, Medellín, Colombia"
     email: luisazapatasaldarriaga@gmail.com
   - family-names: Ramírez
     given-names: Luis Miguel
     affiliation: "Universidad de Antioquia"
   - family-names: Moreno Rada
     given-names: Juliana
+    affiliation: "Grupo de Neurociencias de Antioquia, School of Medicine, Universidad de Antioquia; Grupo de Neuropsicología y Conducta, School of Medicine, Universidad de Antioquia; Semillero de Investigación NeuroCo, School of Medicine, Universidad de Antioquia, Medellín, Colombia"
   - family-names: Ochoa Gómez
     given-names: John
+    affiliation: "Grupo de Neurociencias de Antioquia, School of Medicine, Universidad de Antioquia; Grupo de Neuropsicología y Conducta, School of Medicine, Universidad de Antioquia; Semillero de Investigación NeuroCo, School of Medicine, Universidad de Antioquia, Medellín, Colombia"
 keywords:
   - EEG
   - normative modeling
