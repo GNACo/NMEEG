@@ -1,7 +1,7 @@
 {
   "title": "NMEEG: normative low-density EEG models for the Alzheimer's disease continuum (code and de-identified features)",
   "upload_type": "software",
-  "description": "Code and de-identified, participant-level spectral features (8-channel resting-state EEG, five regions of interest) used for site harmonization (ComBat-GAM), Bayesian linear regression normative modeling and classification of MCI, AD and presymptomatic PSEN1 E280A carriers. Accompanies the article 'Normative Low-Density EEG Models for the Alzheimer's Disease Continuum: From MCI to Presymptomatic PSEN1 E280A Carriers' (submitted to Neuroinformatics). Raw EEG is not included; see data/README.md for sources and access conditions.",
+  "description": "Code and de-identified, participant-level spectral features (8-channel resting-state EEG, five regions of interest) used for site harmonization (ComBat-GAM), Bayesian linear regression normative modeling and classification of MCI, AD and presymptomatic PSEN1 E280A carriers. Accompanies the article 'Normative Models for the Alzheimer's disease continuum: Insights from low-density EEG in preclinical, prodromal, and dementia stages' (submitted to Neuroinformatics). Raw EEG is not included; see data/README.md for sources and access conditions.",
   "creators": [
     {
       "name": "Zapata Saldarriaga, Luisa María",
