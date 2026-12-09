@@ -38,6 +38,7 @@ repository.
 | `docs/` | Supplementary material source and design decisions (`decision_harmonization.md`) |
 | `tables/`, `testblr.py`, `run_figures.py`, `figures/fig*.py` (without `_v2`) | Previous version of the analysis (relative oscillatory power, logit BLR), kept for traceability |
 | `archive/` | Exploratory and superseded material, not needed to reproduce the results ([archive/README.md](archive/README.md)) |
+| `VERSION`, `CHANGELOG.md`, `CITATION.cff`, `.zenodo.json` | Version, change history and citation / archiving metadata |
 
 ## Installation
 
@@ -68,8 +69,7 @@ python figures/fig_results_v2.py
 
 Outputs are written to `results/pipeline_v2/` (tables and figures in
 `results/pipeline_v2/overleaf/`). The full run takes about 15–30 minutes on a laptop.
-The public file contains only the sites whose data owners allow redistribution (see
-[data/README.md](data/README.md)); with a subset of sites the numbers differ from the paper.
+The shared file contains all eleven sites, so the numbers match the paper.
 
 ## Run the full pipeline from the EEG recordings
 
@@ -108,17 +108,38 @@ Fixed choices (all in `pipeline_v2.py`): FOOOF 2–40 Hz, `peak_width_limits=[1,
 HC only; BLR with 30 radial basis functions (length-scale 1.5, k-means centers); 5-fold
 stratified cross-validation with 50 out-of-bag bootstrap iterations.
 
+## Versions
+
+The repository follows [semantic versioning](https://semver.org). The version is in `VERSION`,
+each release is a git tag (`v1.0.0`) with a GitHub release archived on Zenodo (one DOI per
+version), and every run of `pipeline_v2.py` records the version and git commit in
+`results/pipeline_v2/log.json`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+| Version | Content |
+|---------|---------|
+| 1.0.0 | Analysis reported in the submitted manuscript (`pipeline_v2.py`) |
+
+`pipeline_v2.py` is the name of the analysis script (second analysis design, see
+`CHANGELOG.md`), not the software version. To reproduce the paper, use release `v1.0.0`:
+
+```bash
+git clone https://github.com/GNACo/NMEEG.git
+cd NMEEG
+git checkout v1.0.0
+```
+
 ## Data availability
 
-Raw EEG is not distributed here. Seven source datasets are public (OpenNeuro, Synapse, or on
-request to the original authors) and four are institutional cohorts with restricted access.
-Sources, accession numbers, access conditions and the content of the shared feature matrix
-are described in [data/README.md](data/README.md).
+The de-identified feature matrix of all participants is included in `data/`. Raw EEG is not
+distributed here: seven source datasets are public (OpenNeuro, Synapse, or on request to the
+original authors) and four are institutional cohorts with restricted access. Sources,
+accession numbers and access conditions are described in [data/README.md](data/README.md).
 
 ## Citation
 
-If you use this code or data, please cite the paper (see `CITATION.cff`) and the archived
-release of this repository (Zenodo DOI to be added).
+If you use this code or data, please cite the paper and the archived release of this
+repository (version 1.0.0, Zenodo DOI to be added). GitHub shows a "Cite this repository"
+button generated from `CITATION.cff`.
 
 ## License
 

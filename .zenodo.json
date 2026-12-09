@@ -3,12 +3,30 @@
   "upload_type": "software",
   "description": "Code and de-identified, participant-level spectral features (8-channel resting-state EEG, five regions of interest) used for site harmonization (ComBat-GAM), Bayesian linear regression normative modeling and classification of MCI, AD and presymptomatic PSEN1 E280A carriers. Accompanies the article 'Normative Low-Density EEG Models for the Alzheimer's Disease Continuum: From MCI to Presymptomatic PSEN1 E280A Carriers' (submitted to Neuroinformatics). Raw EEG is not included; see data/README.md for sources and access conditions.",
   "creators": [
-    {"name": "Zapata Saldarriaga, Luisa María", "affiliation": "Universidad de Antioquia"},
-    {"name": "Ramírez, Luis Miguel"}
+    {
+      "name": "Zapata Saldarriaga, Luisa María",
+      "affiliation": "Universidad de Antioquia"
+    },
+    {
+      "name": "Ramírez, Luis Miguel"
+    }
   ],
   "license": "MIT",
-  "keywords": ["EEG", "normative modeling", "Alzheimer's disease", "PSEN1 E280A", "low-density EEG", "neuroHarmonize", "Bayesian linear regression"],
+  "keywords": [
+    "EEG",
+    "normative modeling",
+    "Alzheimer's disease",
+    "PSEN1 E280A",
+    "low-density EEG",
+    "neuroHarmonize",
+    "Bayesian linear regression"
+  ],
   "related_identifiers": [
-    {"identifier": "https://github.com/GNACo/APPLEE", "relation": "requires", "resource_type": "software"}
-  ]
+    {
+      "identifier": "https://github.com/GNACo/APPLEE",
+      "relation": "requires",
+      "resource_type": "software"
+    }
+  ],
+  "version": "1.0.0"
 }

@@ -79,6 +79,22 @@ SEED = 42
 log = {}
 
 
+def nmeeg_version():
+    """Versión del repositorio (archivo VERSION) y commit de git, para trazabilidad."""
+    root = os.path.dirname(os.path.abspath(__file__))
+    try:
+        version = open(os.path.join(root, "VERSION")).read().strip()
+    except OSError:
+        version = "unknown"
+    try:
+        import subprocess
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root,
+                                capture_output=True, text=True).stdout.strip() or None
+    except OSError:
+        commit = None
+    return {"version": version, "commit": commit}
+
+
 def uid(d):
     return d["subject"].astype(str) + "||" + d["SITE"].astype(str)
 
@@ -344,6 +360,7 @@ def analyze(wide, split=None):
     C = pd.concat(res, ignore_index=True)
     C.to_csv(os.path.join(OUT, "classification.csv"), index=False)
 
+    log["nmeeg_version"] = nmeeg_version()
     with open(os.path.join(OUT, "log.json"), "w") as fh:
         json.dump(log, fh, indent=1, default=str)
     print(json.dumps(log, indent=1, default=str))
