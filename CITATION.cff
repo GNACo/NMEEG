@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the article and this repository."
+title: "NMEEG: normative low-density EEG models for the Alzheimer's disease continuum"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/GNACo/NMEEG"
+authors:
+  - family-names: Zapata Saldarriaga
+    given-names: Luisa María
+    affiliation: "Grupo de Neurociencias de Antioquia, Universidad de Antioquia"
+    email: luisazapatasaldarriaga@gmail.com
+  - family-names: Ramírez
+    given-names: Luis Miguel
+keywords:
+  - EEG
+  - normative modeling
+  - Alzheimer's disease
+  - PSEN1 E280A
+  - low-density EEG
+  - Bayesian linear regression
+  - ComBat-GAM
+preferred-citation:
+  type: article
+  title: "Normative Low-Density EEG Models for the Alzheimer's Disease Continuum: From MCI to Presymptomatic PSEN1 E280A Carriers"
+  journal: "Neuroinformatics"
+  status: submitted
+  authors:
+    - family-names: Zapata Saldarriaga
+      given-names: Luisa María
+    - family-names: Jaramillo Jimenez
+      given-names: Alberto
+    - family-names: Moreno Rada
+      given-names: Juliana
+    - family-names: Henao Isaza
+      given-names: Verónica
+    - family-names: Carvajal
+      given-names: Blanca Pilar
+    - family-names: López Núñez
+      given-names: Noemí
+    - family-names: López
+      given-names: Maria Eugenia
+    - family-names: Aguillón Niño
+      given-names: David
+    - family-names: Hurtado Rúa
+      given-names: Sandra
+    - family-names: Ochoa Gómez
+      given-names: John
