@@ -1,15 +1,20 @@
-# Harmonization environment, primary method (neuroHarmonize / ComBat-GAM).
-# Used by harmonize/harmonize_neuroharmonize.py. Python 3.11 (C:/nh-venv in the
-# original workstation). Versions are not pinned yet: pin them from that
-# environment before publishing a final lock (pip freeze > requirements-harmonize.lock).
+# Environment for the reported results: pipeline_v2.py, paper_outputs_v2.py,
+# figures/figures_v2_data.py, figures/*_v2.py and harmonize/harmonize_neuroharmonize.py.
+# Python 3.11 (C:/nh-venv in the original workstation).
+# neuroHarmonize requires numpy < 2, which is why this is a separate environment.
+# Exact versions used for the paper: requirements-harmonize.lock (pip freeze of that environment).
 neuroHarmonize
 neuroCombat
-numpy
+fooof
+numpy<2
 pandas
+scipy
 scikit-learn
+statsmodels
+matplotlib
+seaborn
 openpyxl
 pyarrow
 xlsxwriter
 umap-learn
 xicorpy
-matplotlib
